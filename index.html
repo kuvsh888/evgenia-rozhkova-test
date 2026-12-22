@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мини-диагностика — Психолог, бизнес-коуч Евгения Рожкова</title>
+  <meta name="description" content="Что сейчас сдерживает ваш масштаб, доход и веру в себя? Короткая диагностика из 10 вопросов от психолога, супервизора и бизнес-коуча Евгении Рожковой." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F5F2;
+      --bg-soft: #EDEAE4;
+      --surface: #FFFFFF;
+      --surface-muted: #F5F3EF;
+      --border: #E4DFD7;
+      --border-strong: #CCC3B6;
+      --text: #1F242B;
+      --text-secondary: #535A64;
+      --text-muted: #848992;
+      --accent: #425B73;
+      --accent-hover: #33485C;
+      --accent-soft: #EEF2F6;
+      --latte: #A9876A;
+      --latte-soft: #F7F1EB;
+      --shadow-md: 0 14px 36px rgba(31, 36, 43, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at top right, #EFEAE3 0%, var(--bg) 50%, #F1F3F5 100%);
+      color: var(--text);
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    /* ---------- SCREEN 1: HERO / INTRO ---------- */
+    .hero-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3.45;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+    }
+
+    .hero-photo-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(247, 245, 242, 0) 60%, rgba(255, 255, 255, 0.94) 94%, #FFFFFF 100%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: 0 2px 10px rgba(31, 36, 43, 0.06);
+    }
+
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .card-body {
+      padding: 8px 20px 22px;
+    }
+
+    .specialist-name {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .specialist-role {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+    }
+
+    .quiz-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--latte);
+      margin-bottom: 6px;
+    }
+
+    .quiz-title {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.16;
+      color: var(--text);
+    }
+
+    .quiz-subtitle {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px 18px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      box-shadow: 0 9px 22px rgba(66, 91, 115, 0.24);
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .topics-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+
+    .topics-label {
+      margin: 0 0 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .methods-note {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ---------- SCREEN 2: QUIZ ---------- */
+    .quiz-card {
+      padding: 20px 18px 22px;
+    }
+
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .btn-back {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-back:hover {
+      background: var(--bg-soft);
+    }
+
+    .quiz-counter {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--latte) 0%, var(--accent) 100%);
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .question-text {
+      margin: 0 0 16px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 56px;
+      padding: 13px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.4;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-muted);
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .option-btn:active {
+      transform: scale(0.99);
+    }
+
+    .option-radio {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .option-btn.selected .option-radio {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .option-btn.selected .option-radio::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    /* ---------- SCREEN 3: RESULT ---------- */
+    .result-card {
+      padding: 20px 18px 22px;
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .result-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 18%;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .result-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .result-author {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .result-title {
+      margin: 4px 0 10px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.14;
+      color: var(--text);
+    }
+
+    .result-summary {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .insight-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .insight-box {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+
+    .insight-box.latte {
+      background: var(--latte-soft);
+      border-color: #E7D8CA;
+    }
+
+    .insight-box.highlight {
+      background: var(--accent-soft);
+      border-color: #CBD7E3;
+    }
+
+    .insight-heading {
+      margin: 0 0 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .insight-text {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    .message-preview-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: #FFFEFC;
+      border: 1.5px dashed var(--border-strong);
+      margin-bottom: 4px;
+    }
+
+    .message-preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .message-preview-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .btn-copy-mini {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-copy-mini:hover {
+      background: var(--bg-soft);
+    }
+
+    .message-preview-text {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.45;
+      font-style: italic;
+    }
+
+    .cta-hint {
+      margin: 8px 0 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .trust-footer {
+      margin-top: 16px;
+      padding-top: 15px;
+      border-top: 1px solid var(--border);
+    }
+
+    .credentials-note {
+      margin: 0 0 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .trust-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .trust-link {
+      padding: 11px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .trust-link:hover {
+      background: var(--bg-soft);
+    }
+
+    .btn-restart {
+      width: 100%;
+      margin-top: 12px;
+      padding: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: #FFFFFF;
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 50;
+      max-width: calc(100vw - 28px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- ЭКРАН 1: Квиз-визитка -->
+    <section id="screen-intro" class="screen active" aria-label="Знакомство и старт диагностики">
+      <div class="card">
+        <div class="hero-photo-wrap">
+          <img src="evgenia.jpg" alt="Психолог, бизнес-коуч Евгения Рожкова" class="hero-photo" />
+          <div class="hero-photo-gradient"></div>
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Магистр психологии • Супервизор
+          </div>
+        </div>
+
+        <div class="card-body">
+          <h1 class="specialist-name">Евгения Рожкова</h1>
+          <p class="specialist-role">Психолог, бизнес-коуч, расстановщик</p>
+          <div class="stats-row">
+            <span class="stat-pill">8+ лет практики</span>
+            <span class="stat-pill">18 лет в управлении и финансах</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="quiz-eyebrow">Диагностика сценария • 10 вопросов</div>
+          <h2 class="quiz-title">Что сейчас сдерживает ваш масштаб, доход и веру в себя?</h2>
+          <p class="quiz-subtitle">
+            Короткий тест покажет, какой повторяющийся сценарий мешает вам занять своё место и расти без истощения — и с чего начать глубинный разбор.
+          </p>
+
+          <button id="btn-start" type="button" class="btn-primary">
+            Пройти диагностику за 2 минуты
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <div class="topics-box">
+            <p class="topics-label">С чем ко мне приходят</p>
+            <div class="chips">
+              <span class="chip">Деньги и реализация</span>
+              <span class="chip">Проявленность и масштаб</span>
+              <span class="chip">Границы и опора</span>
+              <span class="chip">Повторяющиеся сценарии</span>
+              <span class="chip">Отношения</span>
+            </div>
+            <p class="methods-note">
+              Соединяю психологию, расстановки и 18-летний управленческий опыт — смотрим и на внутренние переживания, и на реальные результаты в деньгах и решениях.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 2: Пошаговый квиз (10 вопросов) -->
+    <section id="screen-quiz" class="screen" aria-label="Вопросы диагностики">
+      <div class="card quiz-card">
+        <div class="quiz-topbar">
+          <button id="btn-prev" type="button" class="btn-back">← Назад</button>
+          <div id="quiz-counter" class="quiz-counter">Вопрос 1 из 10</div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <h2 id="question-text" class="question-text"></h2>
+        <div id="options-list" class="options-list"></div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 3: Результат + запись в MAX -->
+    <section id="screen-result" class="screen" aria-label="Результат диагностики">
+      <div class="card result-card">
+        <div class="result-header">
+          <img src="evgenia.jpg" alt="Евгения Рожкова" class="result-avatar" />
+          <div>
+            <span class="result-tag">Ваш ведущий сценарий</span>
+            <div class="result-author">Разбор от Евгении Рожковой</div>
+          </div>
+        </div>
+
+        <h2 id="result-title" class="result-title"></h2>
+        <p id="result-summary" class="result-summary"></p>
+
+        <div class="insight-grid">
+          <div class="insight-box">
+            <h3 class="insight-heading">Как это проявляется в жизни и деньгах</h3>
+            <p id="result-life" class="insight-text"></p>
+          </div>
+          <div class="insight-box latte">
+            <h3 class="insight-heading">Что важно вернуть себе в первую очередь</h3>
+            <p id="result-restore" class="insight-text"></p>
+          </div>
+          <div class="insight-box highlight">
+            <h3 class="insight-heading">Следующий шаг с Евгенией</h3>
+            <p id="result-advice" class="insight-text"></p>
+          </div>
+        </div>
+
+        <div class="message-preview-box">
+          <div class="message-preview-head">
+            <span class="message-preview-label">Готовое сообщение для Евгении</span>
+            <button id="btn-copy-only" type="button" class="btn-copy-mini">Скопировать</button>
+          </div>
+          <p id="message-preview-text" class="message-preview-text"></p>
+        </div>
+
+        <a
+          id="btn-max-cta"
+          href="https://max.ru/u/f9LHodD0cOJ8yKCpokfpR7TbEL_gdrvdZOKYF5s1FwmiCKRK3tTf1tMuvdo"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+        >
+          Записаться на разбор в MAX
+          <span aria-hidden="true">→</span>
+        </a>
+        <p class="cta-hint">Текст с вашим результатом скопируется автоматически — останется просто вставить в чат</p>
+
+        <div class="trust-footer">
+          <p class="credentials-note">
+            Магистр психологии • Супервизор • Бизнес-коуч • Расстановщик
+          </p>
+          <div class="trust-actions">
+            <a
+              href="https://max.ru/join/06M0rJ7W3Q5lCSPOLTmfjYrmf39X5ksnzYcJKO4JVxk"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="trust-link"
+            >
+              Почитать отзывы
+            </a>
+            <a
+              href="https://max.ru/channel_evgenia_rozhkova/AZwJSV-IVKE"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="trust-link"
+            >
+              Об образовании
+            </a>
+          </div>
+          <button id="btn-restart" type="button" class="btn-restart">Пройти диагностику ещё раз</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const MAX_PROFILE_URL = "https://max.ru/u/f9LHodD0cOJ8yKCpokfpR7TbEL_gdrvdZOKYF5s1FwmiCKRK3tTf1tMuvdo";
+
+    const QUESTIONS = [
+      {
+        question: "Когда вы думаете о следующем шаге в доходе, карьере или своём деле, что чаще всего останавливает?",
+        options: [
+          { text: "Есть идеи и опыт, но страшно стать заметнее и заявить о себе дороже", type: "scale" },
+          { text: "Кажется, что я ещё недостаточно готова, мало знаю или недостаточно хороша", type: "money" },
+          { text: "Боюсь не выдержать чужую критику, недовольство или конкуренцию", type: "boundaries" },
+          { text: "Внутри просто нет сил на рывок — ощущение, что я уже давно работаю на пределе", type: "exhaust" }
+        ]
+      },
+      {
+        question: "Что чаще всего происходит с вашими собственными желаниями и потребностями?",
+        options: [
+          { text: "Они в конце списка: сначала работа, деньги, семья, обязательства и чужие ожидания", type: "boundaries" },
+          { text: "Я откладываю их до момента, когда выйду на «достаточный» уровень", type: "money" },
+          { text: "Привыкла справляться и терпеть, поэтому даже не всегда понимаю, чего хочу", type: "exhaust" },
+          { text: "Хочу большего масштаба, но жду, пока меня сами заметят, оценят и предложат", type: "scale" }
+        ]
+      },
+      {
+        question: "Как вы обычно реагируете, когда кто-то нарушает ваши границы на работе или дома?",
+        options: [
+          { text: "Подстраиваюсь и беру на себя больше, лишь бы не было конфликта", type: "boundaries" },
+          { text: "Внутри злюсь и закрываюсь, но продолжаю молча тянуть и справляться сама", type: "exhaust" },
+          { text: "Откатываюсь назад и начинаю сомневаться в собственной позиции", type: "money" },
+          { text: "Уступаю место другим, даже если понимаю, что заслуживаю большего", type: "scale" }
+        ]
+      },
+      {
+        question: "Если посмотреть на повторяющиеся ситуации в вашей жизни — что отзывается точнее?",
+        options: [
+          { text: "Меняются места, проекты и люди, а ощущение потолка в деньгах остаётся", type: "money" },
+          { text: "Я снова и снова оказываюсь в роли человека, который тащит всё в одиночку", type: "exhaust" },
+          { text: "Хорошие возможности проходят мимо, потому что я не решаюсь занять своё место", type: "scale" },
+          { text: "В отношениях и работе приходится подстраиваться и жить с оглядкой на других", type: "boundaries" }
+        ]
+      },
+      {
+        question: "Когда внутри звучит усталость и ощущение, что ничего не меняется, как вы это себе объясняете?",
+        options: [
+          { text: "«Я сама должна разобраться, почему у меня не получается — просить помощи нельзя»", type: "exhaust" },
+          { text: "«Просто я пока недостаточно профессиональна и мало работаю»", type: "money" },
+          { text: "«Наверное, я слишком многого хочу, нужно сначала закрыть обязательства перед другими»", type: "boundaries" },
+          { text: "«Мне не хватает смелости, чтобы пойти в масштаб и влиять на ситуацию»", type: "scale" }
+        ]
+      },
+      {
+        question: "Что труднее всего даётся в отношениях с деньгами и ценой своей работы?",
+        options: [
+          { text: "Спокойно называть достойную стоимость и не оправдываться за неё", type: "scale" },
+          { text: "Поверить, что мой реальный опыт уже стоит хороших денег без новых дипломов", type: "money" },
+          { text: "Отказывать в неудобных условиях и не работать себе в убыток ради хороших отношений", type: "boundaries" },
+          { text: "Зарабатывать без режима постоянного выживания и эмоционального выгорания", type: "exhaust" }
+        ]
+      },
+      {
+        question: "Какой внутренний диалог чаще всего крутится в голове в конце напряжённой недели?",
+        options: [
+          { text: "«Если я остановлюсь или откажу, всё посыплется, а на меня обидятся»", type: "boundaries" },
+          { text: "«У меня есть способности, но я так и не вышла на свой настоящий уровень»", type: "scale" },
+          { text: "«Я так устала, что хочется просто закрыться и ничего не решать»", type: "exhaust" },
+          { text: "«Почему другие легко берут и получают, а я сама себе ставлю подножки?»", type: "money" }
+        ]
+      },
+      {
+        question: "От чего сейчас больше всего зависит ваша самооценка и вера в себя?",
+        options: [
+          { text: "От того, насколько эффективно я сегодня функционирую и каких результатов достигла", type: "money" },
+          { text: "От одобрения, оценки и реакции значимых людей вокруг", type: "boundaries" },
+          { text: "От того, хватает ли у меня сил вывозить всё, что на мне держится", type: "exhaust" },
+          { text: "От внешнего подтверждения, что мне «уже можно» проявляться громче", type: "scale" }
+        ]
+      },
+      {
+        question: "Если представить, что вы разрешили себе больше — что кажется самым непривычным?",
+        options: [
+          { text: "Свободно занимать своё место, влиять, быть заметной и не сжиматься", type: "scale" },
+          { text: "Не тащить чужие планы и спокойно говорить «нет» без чувства вины", type: "boundaries" },
+          { text: "Разрешить себе отдыхать и хотеть чего-то только для себя, даже без подвигов", type: "exhaust" },
+          { text: "Принимать рост дохода и масштаб как норму, не обесценивая свой путь", type: "money" }
+        ]
+      },
+      {
+        question: "Какой результат от работы со специалистом дал бы вам самую сильную опору сейчас?",
+        options: [
+          { text: "Увидеть свой масштаб, сильные стороны и конкретный вектор роста в деньгах и деле", type: "scale" },
+          { text: "Снять внутренний стоп-кран на доход и перестать ощущать себя «недостаточно готовой»", type: "money" },
+          { text: "Выстроить твёрдые личные границы и перестать жить с оглядкой на других", type: "boundaries" },
+          { text: "Восстановить доверие к себе, вернуть ресурс и выйти из режима выживания", type: "exhaust" }
+        ]
+      }
+    ];
+
+    const RESULTS = {
+      scale: {
+        title: "Сценарий «Незанятое место»",
+        summary: "У вас уже есть способности, опыт и потенциал, но между вами и следующим масштабом стоит невидимая пауза. Внутри живёт ожидание, что кто-то со стороны должен заметить, оценить и «разрешить» вам больше.",
+        life: "Вы можете работать много и качественно, но оставаться в тени, занижать свою роль, откладывать проявленность и уступать более смелым людям те деньги и позиции, к которым давно готовы.",
+        restore: "Право занимать своё место, влиять и звучать громче — не из надрыва, а из спокойной взрослой уверенности в собственной ценности.",
+        advice: "На «Глубинном разборе масштаба личности» мы разберём ваши сильные стороны, найдём, где именно вы сами себя сжимаете, и наметим следующий шаг в доходе и реализации."
+      },
+      money: {
+        title: "Сценарий «Скрытый стоп в деньгах»",
+        summary: "Ваш опыт и знания уже позволяют выходить на другой уровень, но при приближении к росту включается внутренний ограничитель: ощущение «я ещё недостаточно хороша», «ещё рано» или «не готова».",
+        life: "Снаружи это выглядит как бесконечная подготовка, сомнения в своих решениях, стеклянный потолок в доходе или самосаботаж именно тогда, когда до прорыва остаётся один шаг.",
+        restore: "Перестать измерять свою ценность идеальностью и увидеть, какая жизненная история заставляет вас останавливать собственное движение к деньгам.",
+        advice: "На стратегическом разборе или индивидуальной консультации мы найдём первопричину финансового сценария и уберём внутренний запрет на рост."
+      },
+      boundaries: {
+        title: "Сценарий «Жизнь с оглядкой на других»",
+        summary: "Вы привыкли учитывать чужие ожидания, сглаживать углы и ставить интересы работы, семьи или клиентов впереди своих. На собственных желаниях и границах при этом постепенно заканчивается место.",
+        life: "В деньгах это оборачивается неудобными условиями и страхом назвать честную цену, в отношениях — зависимостью и накопленной обидой, потому что вы слишком часто уступаете.",
+        restore: "Умение спокойно отказывать, выдерживать чужое недовольство и возвращать свои потребности с конца списка на законное место.",
+        advice: "В индивидуальной работе мы пересмотрим ваши границы на уровне работы и отношений, чтобы опора сместилась с чужих оценок на себя."
+      },
+      exhaust: {
+        title: "Сценарий «Истощение вместо веры в себя»",
+        summary: "Потеря веры в себя у вас связана не со слабостью, а с тем, что вы слишком долго жили в режиме выживания — справлялись, терпели и рассчитывали только на себя, не оставляя времени на восстановление.",
+        life: "В истощении психика начинает выдавать усталость за черту характера: вместо «мне тяжело и нужна поддержка» звучит «я ни на что не способна». Из-за этого исчезает ощущение, что на жизнь можно влиять.",
+        restore: "Не требовать от себя невозможного, вернуть право на отдых, простые личные желания и поддержку — чтобы перестать тащить всё и всех на себе.",
+        advice: "На консультации мы бережно разберём, куда утекает ваш ресурс, и выстроим выход из режима выживания к спокойному доверию к себе."
+      }
+    };
+
+    const state = {
+      currentIndex: 0,
+      answers: Array(QUESTIONS.length).fill(null)
+    };
+
+    const screenIntro = document.getElementById("screen-intro");
+    const screenQuiz = document.getElementById("screen-quiz");
+    const screenResult = document.getElementById("screen-result");
+
+    const btnStart = document.getElementById("btn-start");
+    const btnPrev = document.getElementById("btn-prev");
+    const btnRestart = document.getElementById("btn-restart");
+    const btnCopyOnly = document.getElementById("btn-copy-only");
+    const btnMaxCta = document.getElementById("btn-max-cta");
+
+    const quizCounter = document.getElementById("quiz-counter");
+    const progressFill = document.getElementById("progress-fill");
+    const questionText = document.getElementById("question-text");
+    const optionsList = document.getElementById("options-list");
+
+    const resultTitle = document.getElementById("result-title");
+    const resultSummary = document.getElementById("result-summary");
+    const resultLife = document.getElementById("result-life");
+    const resultRestore = document.getElementById("result-restore");
+    const resultAdvice = document.getElementById("result-advice");
+    const messagePreviewText = document.getElementById("message-preview-text");
+    const toastEl = document.getElementById("toast");
+
+    let currentPrefillMessage = "";
+    let toastTimer = null;
+    let advanceTimer = null;
+
+    function showScreen(target) {
+      [screenIntro, screenQuiz, screenResult].forEach((el) => {
+        el.classList.remove("active");
+      });
+      target.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 3000);
+    }
+
+    async function copyToClipboard(text) {
+      if (!text) return false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function renderQuestion() {
+      const total = QUESTIONS.length;
+      const idx = state.currentIndex;
+      const item = QUESTIONS[idx];
+
+      quizCounter.textContent = `Вопрос ${idx + 1} из ${total}`;
+      progressFill.style.width = `${((idx + 1) / total) * 100}%`;
+      questionText.textContent = item.question;
+
+      optionsList.innerHTML = "";
+      item.options.forEach((opt, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        if (state.answers[idx] === opt.type) {
+          btn.classList.add("selected");
+        }
+
+        const radio = document.createElement("span");
+        radio.className = "option-radio";
+        radio.setAttribute("aria-hidden", "true");
+
+        const label = document.createElement("span");
+        label.textContent = opt.text;
+
+        btn.appendChild(radio);
+        btn.appendChild(label);
+
+        btn.addEventListener("click", () => {
+          clearTimeout(advanceTimer);
+          state.answers[idx] = opt.type;
+
+          Array.from(optionsList.children).forEach((child, cIdx) => {
+            child.classList.toggle("selected", cIdx === optIdx);
+          });
+
+          advanceTimer = setTimeout(() => {
+            if (idx + 1 < total) {
+              state.currentIndex += 1;
+              renderQuestion();
+            } else {
+              renderResult();
+              showScreen(screenResult);
+            }
+          }, 210);
+        });
+
+        optionsList.appendChild(btn);
+      });
+    }
+
+    function calculateTopScenario() {
+      const scores = { scale: 0, money: 0, boundaries: 0, exhaust: 0 };
+      state.answers.forEach((type) => {
+        if (type && Object.prototype.hasOwnProperty.call(scores, type)) {
+          scores[type] += 1;
+        }
+      });
+
+      let winner = "scale";
+      let maxScore = -1;
+      for (const [key, value] of Object.entries(scores)) {
+        if (value > maxScore) {
+          maxScore = value;
+          winner = key;
+        }
+      }
+      return RESULTS[winner];
+    }
+
+    function renderResult() {
+      const res = calculateTopScenario();
+      resultTitle.textContent = res.title;
+      resultSummary.textContent = res.summary;
+      resultLife.textContent = res.life;
+      resultRestore.textContent = res.restore;
+      resultAdvice.textContent = res.advice;
+
+      currentPrefillMessage = `Евгения, добрый день! Прошла вашу мини-диагностику «Что сдерживает масштаб, доход и веру в себя». Мой результат: ${res.title}. Хочу записаться на разбор.`;
+      messagePreviewText.textContent = `«${currentPrefillMessage}»`;
+      btnMaxCta.href = MAX_PROFILE_URL;
+    }
+
+    btnStart.addEventListener("click", () => {
+      state.currentIndex = 0;
+      renderQuestion();
+      showScreen(screenQuiz);
+    });
+
+    btnPrev.addEventListener("click", () => {
+      clearTimeout(advanceTimer);
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderQuestion();
+      } else {
+        showScreen(screenIntro);
+      }
+    });
+
+    btnRestart.addEventListener("click", () => {
+      clearTimeout(advanceTimer);
+      state.currentIndex = 0;
+      state.answers = Array(QUESTIONS.length).fill(null);
+      showScreen(screenIntro);
+    });
+
+    btnCopyOnly.addEventListener("click", async () => {
+      const ok = await copyToClipboard(currentPrefillMessage);
+      showToast(ok ? "Текст скопирован — вставьте его в чат в MAX" : "Выделите текст выше и скопируйте вручную");
+    });
+
+    btnMaxCta.addEventListener("click", async () => {
+      const ok = await copyToClipboard(currentPrefillMessage);
+      if (ok) {
+        showToast("Текст скопирован! Вставьте его в диалог с Евгенией");
+      }
+    });
+  </script>
+</body>
+</html>
